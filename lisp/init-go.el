@@ -12,7 +12,7 @@
   (defun lsp-go-install-save-hooks ()
     (add-hook 'before-save-hook #'lsp-organize-imports t t))
   (add-hook 'go-mode-hook #'lsp-go-install-save-hooks)
-  (add-hook 'go-mode-hook #'go-eldoc-setup)
+  ;(add-hook 'go-mode-hook #'go-eldoc-setup)
   (lsp-register-custom-settings
    '(("gopls.staticcheck" t t)))
   )

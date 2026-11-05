@@ -129,6 +129,9 @@
 (require 'init-go)
 (require 'init-scala)
 (require 'init-elisp)
+(require 'init-python)
+
+(require 'init-ai)
 
 ;; jiq is a hacky little mode I made for using the jq command line tool, interactively
 ;; It is very much a WIP, but as is, it can be used for pulling data out of a JSON buffer
@@ -142,6 +145,7 @@
 (use-package terraform-mode
   :ensure t
   :mode "\\.tf\\'"
+  :custom (terraform-format-on-save t)
   )
 
 (use-package markdown-mode
@@ -150,7 +154,8 @@
   :mode (("README\\.md\\'" . gfm-mode)
          ("\\.md\\'" . markdown-mode)
          ("\\.markdown\\'" . markdown-mode))
-  :config (setq markdown-command "md2html"))
+  :config (setq markdown-command '("pandoc" "--from=markdown" "--to=html5")))
+
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; custom
@@ -160,7 +165,16 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- )
+ '(custom-safe-themes
+   '("01f347a923dd21661412d4c5a7c7655bf17fb311b57ddbdbd6fce87bd7e58de6"
+     "9af2b1c0728d278281d87dc91ead7f5d9f2287b1ed66ec8941e97ab7a6ab73c0"
+     "7fea145741b3ca719ae45e6533ad1f49b2a43bf199d9afaee5b6135fd9e6f9b8"
+     "4d5d11bfef87416d85673947e3ca3d3d5d985ad57b02a7bb2e32beaf785a100e" default))
+ '(ispell-program-name "/opt/homebrew/bin/aspell")
+ '(json-ts-mode-indent-offset 4)
+ '(org-agenda-files
+   '("/Users/taylor.sutton/todo.org" "/Users/taylor.sutton/notes.org"))
+ '(warning-suppress-types '((use-package))))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.

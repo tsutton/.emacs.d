@@ -320,7 +320,12 @@
          ("M-e" . consult-isearch-history)         ;; orig. isearch-edit-string
          ("M-s e" . consult-isearch-history)       ;; orig. isearch-edit-string
          ("M-s l" . consult-line)                  ;; needed by consult-line to detect isearch
-         ("M-s L" . consult-line-multi))           ;; needed by consult-line to detect isearch
+         ("M-s L" . consult-line-multi)            ;; needed by consult-line to detect isearch
+
+	 :map org-mode-map
+	 ("M-s g" . consult-org-heading)
+
+	 )
 
   :init
 
@@ -394,13 +399,11 @@
   (embark-collect-mode . consult-preview-at-point-mode))
 
 
-(defun ts/vterm-in-project (project-root-dir)
-  "Open a vterm in the project PROJECT-ROOT-DIR."
+(defun ts/ghostel-in-project (project-root-dir)
+  "Open Ghostel in the project PROJECT-ROOT-DIR."
   (interactive "D")
   (let ((default-directory project-root-dir))
-    (call-interactively 'projectile-run-vterm)
-    )
-  )
+    (call-interactively #'projectile-run-ghostel)))
 
 (defun ts/magit-in-project (project-root-dir)
   "Open magit-status in the project PROJECT-ROOT-DIR."
@@ -410,33 +413,19 @@
     )
   )
 
-;; With this, consult-projectile is a combo projectile-find-file, projectile-switch-to-buffer,
-;; and projectile-switch-project, and it adds metadata to those for Marginalia and Embark to use.
+;; Share project actions between Projectile's own picker and Consult.
+(with-eval-after-load 'embark
+  (with-eval-after-load 'projectile
+    (define-key projectile-embark-project-map (kbd "v") #'ts/ghostel-in-project)
+    (define-key projectile-embark-project-map (kbd "g") #'ts/magit-in-project)
+    (setf (alist-get 'consult-projectile-project embark-keymap-alist)
+          'projectile-embark-project-map)))
+
+;; Combine Projectile files, buffers, and projects in Consult.
 (use-package consult-projectile
   :after embark-consult
   :ensure t
-  :commands consult-projectile
-  :config
-
-  ;; TODO this doesn't work?
-  (embark-define-keymap embark-project-map
-    "Keymap for actions on projectile projects."
-    ("v" ts/vterm-in-project)
-    ("g" ts/magit-in-project)
-    )
-
-  ;; consult-projectile adds a defvar consult-projectile--source-projectile-project which
-  ;; is vertico/consult source backed by jectile-relevant-known-projects as candidates and
-  ;; with the 'consult-projectile-project category. The candidate list is a path to the root of the
-  ;; project.
-  ;; consult-projectile uses ":category 'consult-projectile-project"
-  ;; I'm not exactly sure what that is (an atom beginning with ' ?)
-  ;; But I couldn't get embark-keymap-alist to recognize it.
-  ;; For now, I'm using a locally modified consult-projectile which changes it to
-  ;; :category consult-projectile-project
-  ;; TODO can I make this work without modifying consult-projectile?
-  (add-to-list 'embark-keymap-alist '(consult-projectile-project . embark-project-map))
-  )
+  :commands consult-projectile)
 
 (use-package consult-lsp
   :after (consult lsp)

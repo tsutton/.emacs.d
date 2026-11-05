@@ -20,5 +20,12 @@
   :ensure t
   )
 
+(use-package outline-indent
+  :ensure t
+  :defer t
+  :commands outline-indent-minor-mode
+  :custom
+  (outline-indent-ellipsis " ▼"))
+
 (provide 'init-structured-text)
 ;;; init-structured-text.el ends here

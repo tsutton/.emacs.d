@@ -92,5 +92,12 @@
    ;; there's more than can be found in prelude, if curious
    ))
 
+(when (eq system-type 'darwin)
+  (setq
+   mac-command-modifier 'meta
+   ns-option-modifier 'super
+   ns-control-modifier 'control
+   ns-function-modifier 'hyper))
+
 (provide 'init-emacs-qol)
 ;;; init-emacs-qol.el ends here

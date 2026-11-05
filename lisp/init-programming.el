@@ -34,8 +34,13 @@
   :ensure t
   :init
   (projectile-mode +1)
+  :custom
+  (projectile-shell-backend 'ghostel)
   :bind (:map projectile-mode-map
-              ("C-c p" . projectile-command-map))
+              ("C-c p" . projectile-command-map)
+         :map projectile-command-map
+              ("x v" . projectile-run-ghostel)
+              ("x 4 v" . projectile-run-ghostel-other-window))
   :config
   ;; (setq projectile-completion-system 'ivy)
   ;; The projectile mode line is too long! I don't need to know the type of

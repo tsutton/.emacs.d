@@ -25,17 +25,15 @@
 
 
 ;; THEMES
-;; (use-package ample-theme
-;;   :init (progn (load-theme 'ample t)
-;;   (load-theme 'ample-flat t)
-;;   (load-theme 'ample-light t t)
-;;   (enable-theme 'ample)
-;; 	       )
-;;   :defer t
-;;   :ensure t
-;;   :config
-;;   (load-theme 'ample t)
-;;   )
+(use-package ample-theme
+  :defer t
+  :ensure t
+  :config
+(progn (load-theme 'ample t t)
+  (load-theme 'ample-flat t t)
+  (load-theme 'ample-light t t)
+  )
+)
 
 (use-package doom-themes
   :ensure t
@@ -46,17 +44,35 @@
   ;; (load-theme 'doom-tomorrow-night t t)
   ;; (load-theme 'doom-vibrant)
   )
-;; It's really close between these four themes and ample above...
-;; I think Iosvkem > vibrant > molokai
-;; tomorrow-night somewhere with the first two, better than molokai
-;; not sure how ample compares, but ample > ample-flat.
 
-;; example theme customization:
-;; (with-eval-after-load "ample-theme"
-;;  (custom-theme-set-faces
-;;    'ample
-;;    ;; this will overwride the color of strings just for ample-theme
-;;    '(font-lock-string-face ((t (:foreground "#bdba81"))))))
+;; Theme notes
+;; Light-mode:
+;; ample and spacemacs-light are the competitors
+;; Dark mode:
+;; spacemacs-dark, doom-Iosvkem are good.
+
+(use-package zenburn-theme
+  :ensure t
+  :config
+  (load-theme 'zenburn t t)
+  )
+
+(use-package solarized-theme
+  :ensure t
+  :init
+  ; (load-theme 'solarized-light t)
+  ; (load-theme 'solarized-dark t)
+	    )
+
+(use-package spacemacs-theme
+  :ensure t
+  :init
+  ; (load-theme 'spacemacs-light t)
+  ; (load-theme 'spacemacs-dark t)
+	    )
+
+;; Theme notes
+
 
 ;; =from prelude=
 ;; (except I removed the "Prelude" part)

@@ -104,7 +104,7 @@
 (put 'narrow-to-region 'disabled nil)
 (put 'narrow-to-page 'disabled nil)
 
-(setq-default fill-column 100)
+(setq-default fill-column 90)
 
 (setq delete-active-region nil)
 (setq require-final-newline t)

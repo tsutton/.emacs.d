@@ -9,6 +9,11 @@
 ;; See https://old.reddit.com/r/emacs/comments/po9cfj/magit_commands_broken/
 (use-package project)
 
+(use-package transient
+  :defer t
+  :ensure t
+  )
+
 (use-package magit
   :defer t
   :ensure t
@@ -20,9 +25,9 @@
 ;; It requires external setup for creating and storing, API tokens plus setting
 ;; variables (e.g. github username)
 ;; For more info, see https://magit.vc/manual/forge/index.html#Top
-(use-package forge
-  :ensure t
-  :after magit)
+;; (use-package forge
+;;   :ensure t
+;;   :after magit)
 
 ;; ==from prelude== (modified to use use-package)
 ;; diff-hl shows when a part of a version-controlled file has been modified by changing
