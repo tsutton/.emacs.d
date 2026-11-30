@@ -323,6 +323,7 @@
          ("M-s L" . consult-line-multi)            ;; needed by consult-line to detect isearch
 
 	 :map org-mode-map
+	 :package org ; Wait for Org to define its keymap.
 	 ("M-s g" . consult-org-heading)
 
 	 )

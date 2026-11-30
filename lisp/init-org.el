@@ -6,7 +6,6 @@
 
 (use-package org
   :ensure nil
-  :defer t
   :config
   (add-hook 'org-mode-hook 'toggle-truncate-lines)
   (setq
@@ -58,6 +57,7 @@
 
 (use-package org-roam
   :ensure t
+  :after org
   :config
   (setq org-roam-directory (concat org-directory "/" "org-roam"))
   (org-roam-db-autosync-mode)

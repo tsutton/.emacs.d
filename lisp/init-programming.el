@@ -86,5 +86,9 @@
   (global-flycheck-mode)
   )
 
+(use-package envrc
+  :ensure t
+  :hook (after-init . envrc-global-mode))
+
 (provide 'init-programming)
 ;;; init-programming.el ends here

@@ -6,3 +6,6 @@ straight/build-cache.el
 *.elc
 /elpaca/
 /.agent-shell/
+eln-cache/
+tree-sitter/
+projectile-frecency.eld
